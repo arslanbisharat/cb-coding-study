@@ -42,6 +42,8 @@ p { line-height: 1.7; margin-bottom: 12px; }
 textarea, input[type=text] { width: 100%; padding: 8px; border: 1px solid #aaa; font-size: 14px;
  font-family: Arial, sans-serif; resize: vertical; }
 textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
+.sec-select { padding: 8px; font-size: 14px; font-family: Arial, sans-serif; border: 1px solid #aaa; width: 100%; background: #fff; }
+.sec-select:focus { outline: 1px solid #555; }
 
 .scale-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
 .scale-table th { background: #f5f5f5; padding: 8px 10px; text-align: left;
@@ -116,22 +118,22 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
   <ul>
    <li>Read the <strong>original post</strong> (with its photo, if any) and the comments leading up to the target, shown with usernames.</li>
    <li>If you need more, click <strong>Show full conversation</strong> for the whole thread the annotators saw.</li>
-   <li>Pick <strong>one</strong> category. If two fit, choose the main one and mention the second in the note.</li>
-   <li>Use the <strong>note box</strong> for any doubt or a second category.</li>
+   <li>Pick <strong>one</strong> category that best explains the disagreement. If a second one clearly also applies, choose it in the <strong>Secondary category</strong> dropdown.</li>
+   <li>Use the <strong>note box</strong> for any doubts or anything for the reconciliation meeting.</li>
    <li>Your progress <strong>saves automatically</strong> in this browser. You can stop and come back on the same browser and computer.</li>
   </ul>
 
   <h3>The categories</h3>
   <table class="scale-table">
    <tr><th>Code</th><th>Category</th><th>Use it when</th></tr>
-   <tr><td><strong>A</strong></td><td>Slur &mdash; reading depends on tone</td><td>A slur or offensive term that could be banter or an attack depending on tone.</td></tr>
-   <tr><td><strong>B</strong></td><td>Offensive, but defending someone</td><td>Harsh wording used to defend a target or call out wrongdoing.</td></tr>
-   <tr><td><strong>C</strong></td><td>Ritual trash-talk / joking insult</td><td>Formulaic trash-talk that follows a community convention.</td></tr>
-   <tr><td><strong>D</strong></td><td>Threat &mdash; real or exaggeration?</td><td>Violent phrasing that could be a real threat or an exaggeration.</td></tr>
-   <tr><td><strong>E</strong></td><td>Too little context to judge</td><td>Too short or detached to fix who is targeted or what is meant.</td></tr>
-   <tr><td><strong>F</strong></td><td>Clear meaning, disagree on how harsh</td><td>Everyone reads it the same way, but they grade its harshness differently.</td></tr>
-   <tr><td><strong>G</strong></td><td>Looks like a careless or mistaken vote</td><td>A vote looks inattentive rather than a defensible reading. The split looks like noise.</td></tr>
-   <tr><td><strong>O</strong></td><td>Other</td><td>None of the above. Describe the reason in your own words.</td></tr>
+   <tr><td><strong>A</strong></td><td>Slur &mdash; reading depends on tone</td><td>A rude word that could be teasing or a real insult, depending on tone.</td></tr>
+   <tr><td><strong>B</strong></td><td>Offensive, but defending someone</td><td>Rude words, but the person is sticking up for someone or calling out bad behavior.</td></tr>
+   <tr><td><strong>C</strong></td><td>Ritual trash-talk / joking insult</td><td>Rude "trash talk" that is a normal way of joking in that group.</td></tr>
+   <tr><td><strong>D</strong></td><td>Threat &mdash; real or exaggeration?</td><td>Sounds violent, but you can't tell if it's real or just exaggeration.</td></tr>
+   <tr><td><strong>E</strong></td><td>Too little context to judge</td><td>Too short or cut off to tell who it is aimed at or what it means.</td></tr>
+   <tr><td><strong>F</strong></td><td>Clear meaning, disagree on how harsh</td><td>Everyone understands it the same way, but disagrees on how bad it is.</td></tr>
+   <tr><td><strong>G</strong></td><td>Looks like a careless or mistaken vote</td><td>A vote looks like a mistake or not paying attention, not a real opinion.</td></tr>
+   <tr><td><strong>O</strong></td><td>Other</td><td>None of these fit. Write a short reason in your own words.</td></tr>
   </table>
 
   <h3>When you finish</h3>
@@ -172,27 +174,27 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
 <!-- PAGE 1: codebook -->
 <div class="page" id="page-1">
  <h2>Codebook</h2>
- <p>These categories are not ad hoc. They operationalize the four causes of annotator disagreement from Sandri et al. (2023) &mdash; ambiguity, missing information, subjective thresholds, and annotation error &mdash; specialized to the severity of online harm described by Scheuerman et al. (2021).</p>
- <p>Assign each comment to the <strong>one</strong> category that best explains the disagreement. If two apply, pick the dominant one and mention the second in the note. If none fits, choose <strong>Other</strong> and describe the reason in your own words.</p>
+ <p>These categories come from research on why people disagree when judging online comments (Sandri et al. 2023; Scheuerman et al. 2021), not made up for this study.</p>
+ <p>For each comment, pick the <strong>one</strong> category that best explains why people disagreed. If a second one clearly also applies, choose it in the <strong>Secondary category</strong> dropdown. If none fits, choose <strong>Other</strong> and write the reason in your own words.</p>
 
  <table class="scale-table">
  <tr><th>Code</th><th>Category</th><th>What it means</th></tr>
  <tr><td><strong>A</strong></td><td>Slur &mdash; reading depends on tone</td>
- <td>The split turns on a slur or offensive term whose force depends on tone or relationship. Humor, emoji, or in-group markers could make the same words read as banter to one annotator and as an attack to another.</td></tr>
+ <td>It uses a slur or rude word that could be friendly teasing or a real insult, depending on the tone. Some people read it as a joke, others as an attack.</td></tr>
  <tr><td><strong>B</strong></td><td>Offensive, but defending someone</td>
- <td>Offensive or aggressive wording used to <em>defend</em> a target or call out wrongdoing. The words and the apparent intent point in opposite directions, so annotators weigh them differently.</td></tr>
+ <td>The words are rude, but the person is actually sticking up for someone or calling out bad behavior. The tone and the intention don't match.</td></tr>
  <tr><td><strong>C</strong></td><td>Ritual trash-talk / joking insult</td>
- <td>Formulaic sexual or aggressive trash-talk that follows a community convention. Annotators split on whether the convention blunts the harm.</td></tr>
+ <td>Rude or sexual "trash talk" that is a normal way of joking in that group. Some people take it as banter, others take it seriously.</td></tr>
  <tr><td><strong>D</strong></td><td>Threat &mdash; real or exaggeration?</td>
- <td>Violent phrasing that could be a literal threat or an exaggeration. The seriousness cannot be fixed from the text.</td></tr>
+ <td>It sounds violent, but you can't tell if it's a real threat or just someone exaggerating. The words alone don't settle how serious it is.</td></tr>
  <tr><td><strong>E</strong></td><td>Too little context to judge</td>
- <td>The comment is too short, fragmentary, or detached to fix who is targeted or what is meant.</td></tr>
+ <td>There is too little to go on. It's too short or cut off to tell who it is aimed at or what it means.</td></tr>
  <tr><td><strong>F</strong></td><td>Clear meaning, disagree on how harsh</td>
- <td>Everyone reads the comment the same way, but annotators draw the mild/moderate/severe line in different places. The disagreement is only about how harshly to grade it.</td></tr>
+ <td>Everyone understands it the same way. People just disagree on how bad it is: mild, moderate, or severe.</td></tr>
  <tr><td><strong>G</strong></td><td>Looks like a careless or mistaken vote</td>
- <td>At least one vote looks inattentive or mistaken rather than a defensible reading &mdash; for example, a lone severe on a plainly innocuous comment. Use this when the split looks like noise, not genuine disagreement.</td></tr>
+ <td>One of the votes looks like a mistake or someone not paying attention, not a real opinion. For example, a "severe" on a totally harmless comment.</td></tr>
  <tr><td><strong>O</strong></td><td>Other</td>
- <td>None of the above explains the split. You must describe the reason.</td></tr>
+ <td>None of these fit. Write a short reason in your own words.</td></tr>
  </table>
 
  <p style="font-size:13px;color:#666">Each page shows the original post and the comments leading up to the target, with usernames, as the human annotators saw them. Click <strong>Show full conversation</strong> for the entire thread. The vote counts are hidden on purpose so they do not anchor your judgment.</p>
@@ -310,6 +312,8 @@ function buildItemPages() {
    for (const k in CATS) {
      radios += '<label><input type="radio" name="cat-' + it.n + '" value="' + k + '" onchange="onCat(' + it.n + ')"><span><span class="cat-key">' + k + '.</span>' + CATS[k] + '</span></label>';
    }
+   let secOpts = '<option value="">— none —</option>';
+   for (const k in CATS) { secOpts += '<option value="' + k + '">' + k + '. ' + CATS[k] + '</option>'; }
    html += '<div class="page" id="page-' + pn + '">' +
      '<h2>Comment ' + (i + 1) + ' of ' + MY.length + '</h2>' +
      '<span class="sub">Five annotators split across all three severity levels on the target comment. Why could reasonable annotators disagree?</span>' +
@@ -317,10 +321,12 @@ function buildItemPages() {
      '<button class="expand-btn" id="exp-btn-' + it.n + '" onclick="toggleFull(' + it.n + ')">Show full conversation</button></div>' +
      thread +
      '<div class="full-thread" id="full-' + it.n + '" style="display:none"></div></div>' +
-     '<div class="q"><label>Best explanation for the disagreement</label><div class="rg">' + radios + '</div></div>' +
+     '<div class="q"><label>Best explanation for the disagreement <span style="font-weight:normal;font-size:13px;color:#777">(pick one)</span></label><div class="rg">' + radios + '</div></div>' +
      '<div class="q" id="other-wrap-' + it.n + '" style="display:none"><label>Describe the reason (required for Other)</label>' +
      '<input type="text" id="other-' + it.n + '" oninput="onNote(' + it.n + ')" placeholder="Why did annotators split on this one?"></div>' +
-     '<div class="q"><label>Note <span style="font-weight:normal;font-size:13px;color:#777">(optional secondary category, doubts, anything for the reconciliation meeting)</span></label>' +
+     '<div class="q"><label>Secondary category <span style="font-weight:normal;font-size:13px;color:#777">(optional, only if a second category clearly also applies)</span></label>' +
+     '<select id="sec-' + it.n + '" class="sec-select" onchange="onSec(' + it.n + ')">' + secOpts + '</select></div>' +
+     '<div class="q"><label>Note <span style="font-weight:normal;font-size:13px;color:#777">(doubts, or anything for the reconciliation meeting)</span></label>' +
      '<textarea id="note-' + it.n + '" rows="2" oninput="onNote(' + it.n + ')"></textarea><div class="saved-note" id="saved-' + it.n + '"></div></div>' +
      '<div class="nav"><button class="btn" onclick="goTo(' + (pn - 1) + ')">Back</button>' +
      '<button class="btn btn-primary" onclick="goTo(' + (pn + 1) + ')">Next</button></div></div>';
@@ -336,9 +342,15 @@ function buildItemPages() {
      if (r) r.checked = true;
      if (a.category === 'O') document.getElementById('other-wrap-' + it.n).style.display = 'block';
    }
+   if (a.secondary) document.getElementById('sec-' + it.n).value = a.secondary;
    if (a.other) document.getElementById('other-' + it.n).value = a.other;
    if (a.note) document.getElementById('note-' + it.n).value = a.note;
  });
+}
+function onSec(n) {
+ if (!state.answers[n]) state.answers[n] = {};
+ state.answers[n].secondary = document.getElementById('sec-' + n).value;
+ save(); flash(n);
 }
 function toggleFull(n) {
  const it = ITEMS.find(x => x.n === n);
@@ -435,6 +447,8 @@ function buildOutput(partial) {
        n: it.n, id: it.id, shared: it.who === 'ALL',
        category: a.category || '',
        category_label: a.category ? CATS[a.category] : '',
+       secondary: a.secondary || '',
+       secondary_label: a.secondary ? CATS[a.secondary] : '',
        other: a.other || '',
        note: a.note || '',
        expanded: !!a.expanded
