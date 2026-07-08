@@ -79,6 +79,21 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
 .review-table th { background: #f5f5f5; padding: 6px 8px; border: 1px solid #ccc; text-align: left; }
 .review-table td { padding: 6px 8px; border: 1px solid #ddd; }
 .review-table a { color: #C1440E; }
+
+.guide-btn { font-size: 12px; padding: 4px 11px; border: 1px solid #999; background: #fff;
+ color: #222; cursor: pointer; font-family: Arial, sans-serif; white-space: nowrap; }
+.guide-btn:hover { background: #f2f2f2; }
+#guide-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5);
+ z-index: 500; justify-content: center; padding: 40px 16px; overflow-y: auto; }
+#guide-box { background: #fff; max-width: 680px; width: 100%; padding: 30px 30px 34px;
+ border-radius: 4px; position: relative; height: fit-content; }
+#guide-box h2 { margin-bottom: 14px; }
+#guide-box h3 { font-size: 14px; margin: 18px 0 8px; }
+#guide-box ul { margin: 0 0 12px 20px; }
+#guide-box li { margin-bottom: 6px; line-height: 1.6; }
+#guide-close { position: absolute; top: 14px; right: 16px; font-size: 13px; padding: 5px 12px;
+ border: 1px solid #999; background: #fff; cursor: pointer; font-family: Arial, sans-serif; }
+#guide-close:hover { background: #f2f2f2; }
 </style>
 </head>
 <body>
@@ -87,6 +102,47 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
  <span style="font-size:13px;color:#333">BullyBlocker Lab Loyola University Chicago</span>
  <div id="prog-track"><div id="prog-fill"></div></div>
  <span id="prog-label">Setup</span>
+ <button class="guide-btn" type="button" onclick="openGuide()">Guide</button>
+</div>
+
+<!-- Coding guide (opened by the Guide buttons) -->
+<div id="guide-overlay" onclick="if(event.target===this)closeGuide()">
+ <div id="guide-box">
+  <button id="guide-close" type="button" onclick="closeGuide()">Close</button>
+  <h2>Coding guide</h2>
+  <p>Every comment here split its five original annotators across all three severity levels. You are <strong>not</strong> re-rating severity. You are judging <strong>why reasonable people could disagree</strong> about it, by choosing the one category that best explains the split.</p>
+
+  <h3>For each comment</h3>
+  <ul>
+   <li>Read the <strong>original post</strong> (with its photo, if any) and the comments leading up to the target, shown with usernames.</li>
+   <li>If you need more, click <strong>Show full conversation</strong> for the whole thread the annotators saw.</li>
+   <li>Pick <strong>one</strong> category. If two fit, choose the main one and mention the second in the note.</li>
+   <li>Use the <strong>note box</strong> for any doubt or a second category.</li>
+   <li>Your progress <strong>saves automatically</strong> in this browser. You can stop and come back on the same browser and computer.</li>
+  </ul>
+
+  <h3>The categories</h3>
+  <table class="scale-table">
+   <tr><th>Code</th><th>Category</th><th>Use it when</th></tr>
+   <tr><td><strong>A</strong></td><td>Slur &mdash; reading depends on tone</td><td>A slur or offensive term that could be banter or an attack depending on tone.</td></tr>
+   <tr><td><strong>B</strong></td><td>Offensive, but defending someone</td><td>Harsh wording used to defend a target or call out wrongdoing.</td></tr>
+   <tr><td><strong>C</strong></td><td>Ritual trash-talk / joking insult</td><td>Formulaic trash-talk that follows a community convention.</td></tr>
+   <tr><td><strong>D</strong></td><td>Threat &mdash; real or exaggeration?</td><td>Violent phrasing that could be a real threat or an exaggeration.</td></tr>
+   <tr><td><strong>E</strong></td><td>Too little context to judge</td><td>Too short or detached to fix who is targeted or what is meant.</td></tr>
+   <tr><td><strong>F</strong></td><td>Clear meaning, disagree on how harsh</td><td>Everyone reads it the same way, but they grade its harshness differently.</td></tr>
+   <tr><td><strong>G</strong></td><td>Looks like a careless or mistaken vote</td><td>A vote looks inattentive rather than a defensible reading. The split looks like noise.</td></tr>
+   <tr><td><strong>O</strong></td><td>Other</td><td>None of the above. Describe the reason in your own words.</td></tr>
+  </table>
+
+  <h3>When you finish</h3>
+  <p>On the last page, click <strong>Submit and download JSON</strong> and send the downloaded file to Arslan. You can also save a copy at any time from the last page.</p>
+
+  <h3>Rules</h3>
+  <ul>
+   <li>Work alone. Do not discuss items with the other coders until everyone has submitted.</li>
+   <li>Comments contain offensive language by design. Usernames appear as in the pseudonymized dataset.</li>
+  </ul>
+ </div>
 </div>
 
 <!-- PAGE 0: coder + task -->
@@ -108,7 +164,7 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
  </div>
 
  <div class="nav">
- <span></span>
+ <button class="btn" type="button" onclick="openGuide()">Read the guide</button>
  <button class="btn btn-primary" onclick="requireCoder()">Next</button>
  </div>
 </div>
@@ -155,9 +211,11 @@ textarea:focus, input[type=text]:focus { outline: 1px solid #555; }
  <h2>Review and submit</h2>
  <p id="review-status"></p>
  <div id="review-wrap"></div>
- <p style="font-size:13px;color:#666;margin-top:14px">Submitting downloads a JSON file. Send that file to Arslan (or drop it in the shared <code>coding_study/responses/</code> folder). Your answers also remain saved in this browser until you clear its site data.</p>
+ <p style="font-size:13px;color:#666;margin-top:14px">Your answers save automatically in this browser as you go. <strong>Save a copy</strong> downloads your work so far even if some comments are unfinished (a safe backup). <strong>Submit and download JSON</strong> is the final step, once every comment is coded. Send the downloaded file to Arslan.</p>
  <div class="nav">
  <button class="btn" id="back-from-final">Back</button>
+ <button class="btn" type="button" onclick="openGuide()">Guide</button>
+ <button class="btn" type="button" onclick="saveCopy()">Save a copy</button>
  <button class="btn btn-primary" onclick="submitAll()">Submit and download JSON</button>
  </div>
  <div id="post-submit" style="display:none;margin-top:20px">
@@ -356,32 +414,57 @@ function buildReview() {
  document.getElementById('review-wrap').innerHTML =
    '<table class="review-table"><tr><th>#</th><th>Target comment</th><th>Code</th></tr>' + rows + '</table>';
 }
-function submitAll() {
- const miss = missingItems();
- if (miss.length > 0) { alert(miss.length + ' comment(s) are incomplete. Finish them before submitting.'); buildReview(); return; }
- const out = {
+function openGuide() { document.getElementById('guide-overlay').style.display = 'flex'; }
+function closeGuide() { document.getElementById('guide-overlay').style.display = 'none'; }
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeGuide(); });
+
+function buildOutput(partial) {
+ const now = new Date().toISOString();
+ const done = MY.length - missingItems().length;
+ return {
    study: 'contested-comment coding v4 (research-backed codebook, post+usernames, all 346, shared 30)',
    coder: coder,
    started: state.started,
-   submitted: new Date().toISOString(),
-   items: MY.map(it => ({
-     n: it.n, id: it.id, shared: it.who === 'ALL',
-     category: state.answers[it.n].category,
-     category_label: CATS[state.answers[it.n].category],
-     other: state.answers[it.n].other || '',
-     note: state.answers[it.n].note || '',
-     expanded: !!state.answers[it.n].expanded
-   }))
+   saved: now,
+   partial: !!partial,
+   coded: done,
+   total: MY.length,
+   items: MY.map(it => {
+     const a = state.answers[it.n] || {};
+     return {
+       n: it.n, id: it.id, shared: it.who === 'ALL',
+       category: a.category || '',
+       category_label: a.category ? CATS[a.category] : '',
+       other: a.other || '',
+       note: a.note || '',
+       expanded: !!a.expanded
+     };
+   })
  };
+}
+function downloadJSON(out, tag) {
  const txt = JSON.stringify(out, null, 1);
- const fname = 'coding_' + coder.toLowerCase() + '_' + out.submitted.slice(0, 10) + '.json';
+ const fname = 'coding_' + coder.toLowerCase() + (tag ? '_' + tag : '') + '_' + out.saved.slice(0, 10) + '.json';
  const a = document.createElement('a');
  a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
  a.download = fname;
  a.click();
+ return { txt: txt, fname: fname };
+}
+function saveCopy() {
+ if (!coder) { alert('Pick your name first.'); return; }
+ const out = buildOutput(true);
+ const r = downloadJSON(out, 'partial');
+ alert('Saved a copy (' + out.coded + ' of ' + out.total + ' coded).\nFile: ' + r.fname);
+}
+function submitAll() {
+ const miss = missingItems();
+ if (miss.length > 0) { alert(miss.length + ' comment(s) are incomplete. Finish them before submitting.\nTip: use "Save a copy" if you want to keep your work without finishing.'); buildReview(); return; }
+ const out = buildOutput(false);
+ const r = downloadJSON(out);
  document.getElementById('post-submit').style.display = 'block';
- document.getElementById('fname-note').textContent = 'File name: ' + fname;
- document.getElementById('json-backup').value = txt;
+ document.getElementById('fname-note').textContent = 'File name: ' + r.fname;
+ document.getElementById('json-backup').value = r.txt;
 }
 </script>
 </body>
